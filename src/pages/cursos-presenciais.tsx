@@ -1,6 +1,7 @@
 import { ArrowRight, Check, ChevronRight, Crown, Sparkles } from 'lucide-react';
 
 import Header from '../components/Header';
+import studio from '../assets/images/studio.jpeg';
 
 const WHATSAPP_NUMBER = 'SEU_NUMERO_AQUI';
 
@@ -88,7 +89,7 @@ function CursosPresenciais() {
       <section className="courseHero">
         <div
           className="courseHeroImage"
-          style={{ backgroundImage: "url('https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=1200&q=80')" }}
+          style={{ backgroundImage: `url(${studio})` }}
         />
 
         <div className="courseHeroOverlay" />

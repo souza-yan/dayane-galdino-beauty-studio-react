@@ -13,6 +13,9 @@ import aboutImageFour from '../assets/images/modelomadrinha.jpeg';
 import ctaImage from '../assets/images/dayanelogo.jpeg';
 import noiva2Image from '../assets/images/noiva2.jpeg';
 import Header from '../components/Header';
+import equipe1 from '../assets/images/equipe1.jpeg';
+import equipe2 from '../assets/images/equipe2.jpeg';
+import equipe3 from '../assets/images/equipe3.jpeg';
 
 const casamentosUrl = 'https://wa.me/';
 
@@ -149,6 +152,37 @@ function Atendimento() {
           </div>
         </section>
 
+        <section className="atendimentoSection" id="equipe">
+          <div className="sectionHeading">
+            <span className="eyebrow dark">NOSSA EQUIPE</span>
+            <h2>
+              Profissionais dedicadas para
+              <br />
+              <em>cuidar de cada detalhe do seu dia</em>
+            </h2>
+          </div>
+
+          <p>
+            Por trás de cada noiva impecável existe uma equipe treinada, atenciosa e apaixonada
+            pelo que faz. Maquiadoras, cabeleireiras e assistentes trabalham em sintonia para
+            garantir agilidade, cuidado e um resultado à altura do seu grande dia.
+          </p>
+          
+          <div className="atendimentoEquipeGallery">
+          <div className="atendimentoEquipeImage">
+            <img src={equipe1} alt="Dayane Galdino em atendimento" />
+          </div>
+          
+          <div className="atendimentoEquipeImage">
+            <img src={equipe2} alt="Dayane Galdino em atendimento" />
+          </div>
+          <div className="atendimentoEquipeImage">
+            <img src={equipe3} alt="Dayane Galdino em atendimento" />
+          </div>
+          </div>
+
+        </section>
+
         <section className="atendimentoSection awardSection">
           <div className="awardContent">
             <span className="eyebrow dark">WEDDING AWARDS</span>
@@ -202,6 +236,7 @@ function Atendimento() {
             </a>
           </div>
         </section>
+
 
         <section className="atendimentoSection finalCtaSection">
           <img src={ctaImage} alt="Dayane Galdino Beauty Studio" />

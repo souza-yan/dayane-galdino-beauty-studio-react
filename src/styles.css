@@ -2962,13 +2962,13 @@ em {
   border-radius: 28px;
   box-shadow: 0 20px 44px rgba(91, 42, 46, 0.12);
   background: #f6f0ee;
+  aspect-ratio: 3 / 4;
 }
 
 .aboutDayanePhoto img {
   display: block;
   width: 100%;
   height: 100%;
-  min-height: 260px;
   object-fit: cover;
 }
 
@@ -3163,5 +3163,61 @@ em {
 
   .finalCtaContent {
     padding: 0 7%;
+  }
+}
+
+/* =========================================
+   SEÇÃO EQUIPE
+========================================= */
+
+#equipe p {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: left;
+  color: #705e5d;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.atendimentoEquipeGallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 980px;
+  margin: 40px auto 0;
+}
+
+.atendimentoEquipeImage {
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 16px 40px rgba(91, 42, 46, 0.1);
+  background: #f6f0ee;
+}
+
+.atendimentoEquipeImage img {
+  display: block;
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.atendimentoEquipeImage:hover img {
+  transform: scale(1.05);
+}
+
+@media (max-width: 980px) {
+  .atendimentoEquipeGallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .atendimentoEquipeGallery {
+    grid-template-columns: 1fr;
+  }
+
+  .atendimentoEquipeImage img {
+    height: 260px;
   }
 }
