@@ -1,10 +1,17 @@
+import { useState, useRef, useEffect } from 'react';
 import {
   ArrowRight,
   BadgeCheck,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
   Clock3,
   Crown,
   HeartHandshake,
+  MessageSquareHeart,
   Sparkles,
+  Star,
 } from 'lucide-react';
 import aboutImage from '../assets/images/noivas2.jpeg';
 import aboutImageTwo from '../assets/images/noiva3.jpeg';
@@ -16,6 +23,7 @@ import Header from '../components/Header';
 import equipe1 from '../assets/images/equipe1.jpeg';
 import equipe2 from '../assets/images/equipe2.jpeg';
 import equipe3 from '../assets/images/equipe3.jpeg';
+import { testimonialsData } from '../data/testimonials';
 
 const casamentosUrl = 'https://wa.me/';
 
@@ -26,7 +34,97 @@ const aboutGallery = [
   { src: aboutImageFour, alt: 'Dayane Galdino perfil' },
 ];
 
+const TESTIMONIAL_TEXT_LIMIT = 180;
+
 function Atendimento() {
+  const carouselRef = useRef<HTMLDivElement>(null);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [scrollLeftState, setScrollLeftState] = useState(0);
+  const [expandedIds, setExpandedIds] = useState<number[]>([]);
+
+  // Sempre que mudar de card/slide, retorna os cards ao tamanho padrão compacto
+  useEffect(() => {
+    setExpandedIds([]);
+  }, [currentIndex]);
+
+  const toggleExpand = (id: number) => {
+    setExpandedIds((prev) =>
+      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
+    );
+  };
+
+  const handleScroll = () => {
+    if (!carouselRef.current) return;
+    const container = carouselRef.current;
+    const card = container.firstElementChild as HTMLElement | null;
+    if (!card) return;
+    const cardWidth = card.offsetWidth + 24; // card width + gap
+    const index = Math.round(container.scrollLeft / cardWidth);
+    setCurrentIndex(Math.min(Math.max(0, index), testimonialsData.length - 1));
+  };
+
+  const scrollToIndex = (index: number) => {
+    if (!carouselRef.current) return;
+    setExpandedIds([]);
+    const container = carouselRef.current;
+    const card = container.firstElementChild as HTMLElement | null;
+    if (!card) return;
+    const cardWidth = card.offsetWidth + 24;
+    container.scrollTo({
+      left: index * cardWidth,
+      behavior: 'smooth',
+    });
+    setCurrentIndex(index);
+  };
+
+  const handlePrev = () => {
+    if (!carouselRef.current) return;
+    setExpandedIds([]);
+    const container = carouselRef.current;
+    const card = container.firstElementChild as HTMLElement | null;
+    const cardWidth = card ? card.offsetWidth + 24 : 360;
+    if (container.scrollLeft <= 10) {
+      container.scrollTo({ left: container.scrollWidth, behavior: 'smooth' });
+    } else {
+      container.scrollBy({ left: -cardWidth, behavior: 'smooth' });
+    }
+  };
+
+  const handleNext = () => {
+    if (!carouselRef.current) return;
+    setExpandedIds([]);
+    const container = carouselRef.current;
+    const card = container.firstElementChild as HTMLElement | null;
+    const cardWidth = card ? card.offsetWidth + 24 : 360;
+    const maxScroll = container.scrollWidth - container.clientWidth;
+    if (container.scrollLeft >= maxScroll - 10) {
+      container.scrollTo({ left: 0, behavior: 'smooth' });
+    } else {
+      container.scrollBy({ left: cardWidth, behavior: 'smooth' });
+    }
+  };
+
+  const handleMouseDown = (e: React.MouseEvent) => {
+    if (!carouselRef.current) return;
+    setIsDragging(true);
+    setStartX(e.pageX - carouselRef.current.offsetLeft);
+    setScrollLeftState(carouselRef.current.scrollLeft);
+  };
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    if (!isDragging || !carouselRef.current) return;
+    e.preventDefault();
+    const x = e.pageX - carouselRef.current.offsetLeft;
+    const walk = (x - startX) * 1.5;
+    carouselRef.current.scrollLeft = scrollLeftState - walk;
+  };
+
+  const handleMouseUpOrLeave = () => {
+    setIsDragging(false);
+  };
+
   return (
     <div className="atendimentoPage">
       <Header backTo="/" backLabel="Home" backAriaLabel="Voltar para a página inicial" ctaLabel="Agendar" ctaHref={casamentosUrl} showCta />
@@ -149,6 +247,144 @@ function Atendimento() {
                 <img src={image.src} alt={image.alt} />
               </div>
             ))}
+          </div>
+        </section>
+
+        {/* SEÇÃO DE DEPOIMENTOS / FEEDBACKS */}
+        <section className="atendimentoSection testimonialsSection" id="depoimentos">
+          <div className="sectionHeading">
+            <span className="eyebrow dark">FEEDBACKS & EXPERIÊNCIAS</span>
+            <h2>
+              O que dizem sobre
+              <br />
+              <em>o nosso atendimento</em>
+            </h2>
+            <p>
+              Veja o relato de quem confiou na nossa equipe para viver um dia inesquecível, com tranquilidade e beleza impecável.
+            </p>
+          </div>
+
+          <div className="testimonialsCarouselContainer">
+            <div className="carouselWrapper">
+              <button
+                type="button"
+                className="carouselNavBtn prev"
+                onClick={handlePrev}
+                aria-label="Depoimento anterior"
+              >
+                <ChevronLeft size={22} />
+              </button>
+
+              <div
+                ref={carouselRef}
+                className={`carouselTrack ${isDragging ? 'isDragging' : ''}`}
+                onScroll={handleScroll}
+                onMouseDown={handleMouseDown}
+                onMouseMove={handleMouseMove}
+                onMouseUp={handleMouseUpOrLeave}
+                onMouseLeave={handleMouseUpOrLeave}
+              >
+                {testimonialsData.map((item) => {
+                  const isExpanded = expandedIds.includes(item.id);
+                  const isLongText = item.text.length > TESTIMONIAL_TEXT_LIMIT;
+                  const displayText = !isExpanded && isLongText
+                    ? `${item.text.slice(0, TESTIMONIAL_TEXT_LIMIT).trim()}...`
+                    : item.text;
+
+                  return (
+                    <article className="testimonialCarouselCard" key={item.id}>
+                      {/* Placeholder ou Imagem do Print */}
+                      <div className="testimonialPrintArea">
+                        {item.imageSrc ? (
+                          <img
+                            src={item.imageSrc}
+                            alt={`Depoimento de ${item.name}`}
+                            className="testimonialPrintImg"
+                            loading="lazy"
+                          />
+                        ) : (
+                          <div className="testimonialPrintPlaceholder">
+                            <div className="testimonialPrintPlaceholderIcon">
+                              <MessageSquareHeart size={22} />
+                            </div>
+                            <span className="testimonialPrintBadge">Feedback Real</span>
+                            <span>Print do depoimento</span>
+                          </div>
+                        )}
+                      </div>
+
+                      {/* Estrelas de Avaliação */}
+                      <div className="testimonialStars" aria-label={`Avaliação de ${item.rating || 5} estrelas`}>
+                        {[...Array(item.rating || 5)].map((_, i) => (
+                          <Star key={i} size={15} fill="currentColor" />
+                        ))}
+                      </div>
+
+                      {/* Texto do Depoimento com Leia mais */}
+                      <div className="testimonialTextWrap">
+                        <p className="testimonialText">
+                          "{displayText}"
+                        </p>
+                        {isLongText && (
+                          <button
+                            type="button"
+                            className="testimonialReadMoreBtn"
+                            onClick={() => toggleExpand(item.id)}
+                            aria-expanded={isExpanded}
+                            aria-label={
+                              isExpanded
+                                ? `Ler menos do depoimento de ${item.name}`
+                                : `Ler depoimento completo de ${item.name}`
+                            }
+                          >
+                            <span>{isExpanded ? 'Ler menos' : 'Leia mais...'}</span>
+                            {isExpanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+                          </button>
+                        )}
+                      </div>
+
+                      {/* Autor / Identificação */}
+                      <div className="testimonialFooter">
+                        <div className="testimonialAvatarPlaceholder" aria-hidden="true">
+                          {item.name.charAt(0)}
+                        </div>
+                        <div className="testimonialAuthorInfo">
+                          <strong className="testimonialAuthorName">{item.name}</strong>
+                          <span className="testimonialAuthorRole">{item.role}</span>
+                          {item.date && (
+                            <span className="testimonialAuthorDate">{item.date}</span>
+                          )}
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                className="carouselNavBtn next"
+                onClick={handleNext}
+                aria-label="Próximo depoimento"
+              >
+                <ChevronRight size={22} />
+              </button>
+            </div>
+
+            {/* Indicadores / Dots */}
+            <div className="carouselDots" role="tablist" aria-label="Navegação pelos depoimentos">
+              {testimonialsData.map((item, index) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={currentIndex === index}
+                  aria-label={`Ir para depoimento ${index + 1}`}
+                  className={`carouselDot ${currentIndex === index ? 'active' : ''}`}
+                  onClick={() => scrollToIndex(index)}
+                />
+              ))}
+            </div>
           </div>
         </section>
 
