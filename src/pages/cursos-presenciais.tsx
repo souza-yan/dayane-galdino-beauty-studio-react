@@ -1,7 +1,7 @@
 import { ArrowRight, Check, ChevronRight, Crown, Sparkles } from 'lucide-react';
 
 import Header from '../components/Header';
-import studio from '../assets/images/studio.jpeg';
+import studio from '../assets/images/studio.webp';
 
 const WHATSAPP_NUMBER = 'SEU_NUMERO_AQUI';
 

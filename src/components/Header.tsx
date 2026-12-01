@@ -1,7 +1,7 @@
 import { ArrowLeft, CalendarDays } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-import logoImage from '../assets/images/logo.png';
+import logoImage from '../assets/images/logo.webp';
 
 interface HeaderProps {
   backTo: string;

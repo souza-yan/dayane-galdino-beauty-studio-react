@@ -11,12 +11,12 @@ import {
 } from 'lucide-react';
 
 import { links, navItems } from './data/content';
-import heroImage from './assets/images/dayanepose.PNG';
-import notebookImage from './assets/images/dayanecomputador.jpeg';
-import portraitImage from './assets/images/dayane.jpeg';
-import ctaImage from './assets/images/dayanemake.jpeg';
-import logoImage from './assets/images/logo.png';
-import noiva1Image from './assets/images/noiva1.jpeg';
+import heroImage from './assets/images/dayanepose.webp';
+import notebookImage from './assets/images/dayanecomputador.webp';
+import portraitImage from './assets/images/dayane.webp';
+import ctaImage from './assets/images/dayanemake.webp';
+import logoImage from './assets/images/logo.webp';
+import noiva1Image from './assets/images/noiva1.webp';
 
 const images = {
   hero: heroImage,

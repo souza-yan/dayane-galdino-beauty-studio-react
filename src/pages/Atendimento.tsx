@@ -13,16 +13,16 @@ import {
   Sparkles,
   Star,
 } from 'lucide-react';
-import aboutImage from '../assets/images/noivas2.jpeg';
-import aboutImageTwo from '../assets/images/noiva3.jpeg';
-import aboutImageThree from '../assets/images/noivas.jpeg';
-import aboutImageFour from '../assets/images/modelomadrinha.jpeg';
-import ctaImage from '../assets/images/dayanelogo.jpeg';
-import noiva2Image from '../assets/images/noiva2.jpeg';
+import aboutImage from '../assets/images/noivas2.webp';
+import aboutImageTwo from '../assets/images/noiva3.webp';
+import aboutImageThree from '../assets/images/noivas.webp';
+import aboutImageFour from '../assets/images/modelomadrinha.webp';
+import ctaImage from '../assets/images/dayanelogo.webp';
+import noiva2Image from '../assets/images/noiva2.webp';
 import Header from '../components/Header';
-import equipe1 from '../assets/images/equipe1.jpeg';
-import equipe2 from '../assets/images/equipe2.jpeg';
-import equipe3 from '../assets/images/equipe3.jpeg';
+import equipe1 from '../assets/images/equipe1.webp';
+import equipe2 from '../assets/images/equipe2.webp';
+import equipe3 from '../assets/images/equipe3.webp';
 import { testimonialsData } from '../data/testimonials';
 
 const casamentosUrl = 'https://wa.me/';

@@ -1,9 +1,9 @@
-import automaquilhagemImage from '../assets/images/dayanemake.jpeg';
-import maquiagemProfissionalImage from '../assets/images/dayanecomputador.jpeg';
-import belezaImagemImage from '../assets/images/dayanepose.PNG';
-import packnoiva1 from '../assets/images/packnoivas1.jpeg';
-import packnoiva2 from '../assets/images/packnoivas2.jpeg';
-import packnoiva3 from '../assets/images/packnoivas3.jpeg';
+import automaquilhagemImage from '../assets/images/dayanemake.webp';
+import maquiagemProfissionalImage from '../assets/images/dayanecomputador.webp';
+import belezaImagemImage from '../assets/images/dayanepose.webp';
+import packnoiva1 from '../assets/images/packnoivas1.webp';
+import packnoiva2 from '../assets/images/packnoivas2.webp';
+import packnoiva3 from '../assets/images/packnoivas3.webp';
 
 export interface Course {
   id: number;
