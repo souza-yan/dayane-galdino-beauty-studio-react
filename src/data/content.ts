@@ -1,5 +1,5 @@
 // WhatsApp da Dayane: 55 (Brasil) + DDD + número, só dígitos.
-export const WHATSAPP_NUMBER = '5512981769738';
+export const WHATSAPP_NUMBER = '5512991769738';
 
 // Monta o link do WhatsApp já com a mensagem escrita.
 export const whatsappLink = (message: string) =>
