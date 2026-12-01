@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Menu, Sparkles, X } from 'lucide-react';
 
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
@@ -12,7 +12,6 @@ import ctaImage from './assets/images/dayanemake.webp';
 import logoImage from './assets/images/logo.webp';
 import noiva1Image from './assets/images/noiva1.webp';
 import studioImage from './assets/images/studio.webp';
-import productsImage from './assets/images/dayanelogo.webp';
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -292,9 +291,18 @@ function App() {
               </a>
             </div>
 
-            <figure className="productsPhoto">
-              <img src={productsImage} alt="Retrato de Dayane Galdino" width={1254} height={1254} loading="lazy" />
-            </figure>
+            {/* Quadro só decorativo (a Dayane pediu para não ter foto dela aqui).
+                No celular fica escondido para não parecer um segundo botão. */}
+            <div className="productsVisual" aria-hidden="true">
+              <span className="productsRing" aria-hidden="true">
+                <Sparkles size={30} strokeWidth={1.5} />
+              </span>
+              <span className="productsLabel">
+                Beauty
+                <br />
+                Essentials
+              </span>
+            </div>
           </div>
         </section>
 
