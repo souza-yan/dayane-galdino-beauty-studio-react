@@ -15,7 +15,7 @@
     "react-dom": "latest",
     "react-router-dom": "^7.18.1",
     "typescript": "latest",
-    "vite": "latest"
+    "vite": "^8.4.0"
   },
   "devDependencies": {
     "@types/node": "^26.1.1",
