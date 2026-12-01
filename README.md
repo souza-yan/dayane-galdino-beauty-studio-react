@@ -1,32 +1,35 @@
-# React + TypeScript + Vite
+# Dayane Galdino Beauty Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Site estático (React + Vite + TypeScript) da Dayane Galdino Beauty Studio.
 
-Currently, two official plugins are available:
+## Rodar
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # desenvolvimento em http://localhost:5173
+npm run build    # gera a pasta dist/
+npm run preview  # abre o build
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+## Onde mudar as coisas
+
+| O quê | Onde |
+|---|---|
+| Número do WhatsApp e mensagem de cada botão | `src/data/content.ts` |
+| Links (Instagram, Shopee, Casamentos.com.br) | `src/data/content.ts` |
+| Ligar/desligar os cursos online | `cursosOnlineAtivos` em `src/data/content.ts` |
+| Cursos online (textos, fotos, Hotmart) | `src/data/courses.ts` |
+| Depoimentos | `src/data/testimonials.ts` |
+| Cores, fontes e layout | `src/styles.css` (variáveis no topo) |
+| Título de cada página | `titles` em `src/main.tsx` |
+| Favicon e imagem de compartilhamento | `public/` |
+
+Fotos novas: use `.webp` com até ~1600px no lado maior.
+
+## Publicar no Cloudflare Pages
+
+- Comando de build: `npm run build`
+- Pasta de saída: `dist`
+
+Sem `404.html`, o Cloudflare Pages trata o site como SPA, então `/atendimento` e `/cursos-presenciais` abrem direto.
+Depois de definir o domínio, troque `/og-image.jpg` no `index.html` pelo endereço completo (o WhatsApp exige).
