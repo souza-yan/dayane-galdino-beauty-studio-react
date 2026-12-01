@@ -1,11 +1,12 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import App from './App';
 import CursosPage from './pages/cursos';
 import Curso from './pages/curso';
 import CursosPresenciaisPage from './pages/cursos-presenciais';
 import AtendimentoPage from './pages/Atendimento';
+import { cursosOnlineAtivos } from './data/content';
 import './styles.css';
 
 function AppRoutes() {
@@ -29,9 +30,10 @@ function AppRoutes() {
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/atendimento" element={<AtendimentoPage />} />
-        <Route path="/cursos" element={<CursosPage />} />
+        {/* Cursos online desligados: quem abrir /cursos volta para o início */}
+        <Route path="/cursos" element={cursosOnlineAtivos ? <CursosPage /> : <Navigate to="/" replace />} />
         <Route path="/cursos-presenciais" element={<CursosPresenciaisPage />} />
-        <Route path="/cursos/:slug" element={<Curso />} />
+        <Route path="/cursos/:slug" element={cursosOnlineAtivos ? <Curso /> : <Navigate to="/" replace />} />
       </Routes>
     </div>
   );

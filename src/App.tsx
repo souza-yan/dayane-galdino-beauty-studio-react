@@ -10,7 +10,7 @@ import {
   X,
 } from 'lucide-react';
 
-import { links, navItems } from './data/content';
+import { cursosOnlineAtivos, links, navItems } from './data/content';
 import heroImage from './assets/images/dayanepose.webp';
 import notebookImage from './assets/images/dayanecomputador.webp';
 import portraitImage from './assets/images/dayane.webp';
@@ -250,7 +250,7 @@ function App() {
           </div>
 
 
-          <div className="cards">
+          <div className={`cards ${cursosOnlineAtivos ? '' : 'cardsTwo'}`}>
 
             {/* CARD ATENDIMENTO */}
 
@@ -301,41 +301,43 @@ function App() {
             </article>
 
 
-            {/* CARD CURSOS */}
+            {/* CARD CURSOS ONLINE (desligado por enquanto: cursosOnlineAtivos) */}
+            {cursosOnlineAtivos && (
 
-            <article
-              id="cursos"
-              className="card featured"
-            >
+              <article
+                id="cursos"
+                className="card featured"
+              >
 
-              <div className="cardImage">
+                <div className="cardImage">
 
-                <img
-                  src={images.notebook}
-                  alt="Cursos e conteúdos online"
-                />
+                  <img
+                    src={images.notebook}
+                    alt="Cursos e conteúdos online"
+                  />
 
-              </div>
+                </div>
 
-              <div className="cardBody">
+                <div className="cardBody">
 
-                <h3>
-                  Cursos Online
-                </h3>
+                  <h3>
+                    Cursos Online
+                  </h3>
 
-                <p>
-                  Aprenda técnicas e descubra novos conhecimentos
-                  através dos meus cursos e conteúdos.
-                </p>
+                  <p>
+                    Aprenda técnicas e descubra novos conhecimentos
+                    através dos meus cursos e conteúdos.
+                  </p>
 
-                <Link to="/cursos">
-                  Conhecer cursos
-                  <ArrowRight size={16} />
-                </Link>
+                  <Link to="/cursos">
+                    Conhecer cursos
+                    <ArrowRight size={16} />
+                  </Link>
 
-              </div>
+                </div>
 
-            </article>
+              </article>
+            )}
 
 
             {/* CARD CURSOS PRESENCIAIS */}

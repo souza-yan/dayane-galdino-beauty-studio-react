@@ -5,7 +5,11 @@ export const links = {
   instagram: 'https://www.instagram.com/dayanegaldinobeauty/',
 };
 
-export const navItems = [
+// Cursos online (Hotmart) ainda não estão prontos.
+// Para mostrar de novo o card, o item do menu e as páginas /cursos, troque para true.
+export const cursosOnlineAtivos = false;
+
+const allNavItems = [
   { label: 'Início', href: '#inicio' },
   { label: 'Sobre mim', href: '#sobre' },
   { label: 'Atendimento', href: '#atendimento' },
@@ -13,3 +17,7 @@ export const navItems = [
   { label: 'Consultoria', href: '#consultoria' },
   { label: 'Produtos', href: '#produtos' },
 ];
+
+export const navItems = allNavItems.filter(
+  (item) => cursosOnlineAtivos || item.href !== '/cursos',
+);

@@ -553,6 +553,13 @@ em {
   margin: auto;
 }
 
+/* Quando os cursos online estão desligados, sobram 2 cards */
+.cards.cardsTwo {
+  grid-template-columns: repeat(2, 1fr);
+  max-width: 820px;
+}
+
+
 .card {
   background: #ffffff;
 
@@ -1110,7 +1117,8 @@ em {
     right: 10px;
   }
 
-  .cards {
+  .cards,
+  .cards.cardsTwo {
     grid-template-columns: 1fr;
 
     max-width: 520px;
