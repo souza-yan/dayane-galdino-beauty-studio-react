@@ -46,7 +46,7 @@ export const courses: Course[] = [
 
     slug: "automaquiagem",
 
-    category: "CURSO ONLINE",
+    category: "Curso online",
 
     title: "Automaquiagem",
 
@@ -102,7 +102,7 @@ export const courses: Course[] = [
 
     slug: "maquiagem-profissional",
 
-    category: "CURSO ONLINE",
+    category: "Curso online",
 
     title: "Pack de Noivas",
 
@@ -158,7 +158,7 @@ export const courses: Course[] = [
 
     slug: "beleza-imagem",
 
-    category: "CURSO ONLINE",
+    category: "Curso online",
 
     title: "Método DG Beauty",
 

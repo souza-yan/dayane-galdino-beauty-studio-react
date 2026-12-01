@@ -1,4 +1,4 @@
-import { ArrowLeft, CalendarDays } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import logoImage from '../assets/images/logo.webp';
@@ -13,32 +13,32 @@ interface HeaderProps {
   showCta?: boolean;
 }
 
+// Topo das páginas internas: voltar, logo e (opcional) um botão de ação.
 function Header({
   backTo,
-  backLabel = 'Home',
+  backLabel = 'Início',
   backAriaLabel,
   ctaLabel = 'Agendar',
-  ctaHref = links.casamentos,
+  ctaHref = links.whatsapp,
   showCta = false,
 }: HeaderProps) {
   return (
     <header className="pageHeader">
-      <Link to={backTo} className="pageHeaderBackLink" aria-label={backAriaLabel || `Voltar para ${backLabel}`}>
-        <ArrowLeft size={20} />
+      <Link to={backTo} className="pageHeaderBack" aria-label={backAriaLabel || `Voltar para ${backLabel}`}>
+        <ArrowLeft size={18} aria-hidden="true" />
         <span>{backLabel}</span>
       </Link>
 
-      <div className="pageHeaderLogo">
-        <img src={logoImage} alt="Dayane Galdino Beauty Studio" />
-      </div>
+      <Link to="/" className="pageHeaderLogo" aria-label="Dayane Galdino Beauty Studio, página inicial">
+        <img src={logoImage} alt="" width={480} height={384} />
+      </Link>
 
       {showCta ? (
         <a className="pageHeaderCta" href={ctaHref} target="_blank" rel="noopener noreferrer">
-          <CalendarDays size={16} />
-          <span>{ctaLabel}</span>
+          {ctaLabel}
         </a>
       ) : (
-        <div className="pageHeaderCtaPlaceholder" aria-hidden="true" />
+        <span className="pageHeaderCta isEmpty" aria-hidden="true" />
       )}
     </header>
   );

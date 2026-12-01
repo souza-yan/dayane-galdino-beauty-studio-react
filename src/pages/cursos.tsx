@@ -2,19 +2,15 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import Header from '../components/Header';
+import Footer from '../components/Footer';
+import WhatsAppButton from '../components/WhatsAppButton';
 import { courses } from '../data/courses';
 
 function Cursos() {
-  const course = courses[0];
-
-  if (!course) {
-    return null;
-  }
-
   return (
     <div className="coursesPage">
 
-      <Header backTo="/" backLabel="Home" backAriaLabel="Voltar para a página inicial" />
+      <Header backTo="/" backAriaLabel="Voltar para a página inicial" />
 
 
       <main>
@@ -25,9 +21,7 @@ function Cursos() {
 
         <div className="coursesSectionHeading">
 
-          <span className="eyebrow dark">
-            MEUS CURSOS
-          </span>
+          <p className="kicker">Meus cursos</p>
 
           <h2>
             Escolha o curso ideal
@@ -57,6 +51,7 @@ function Cursos() {
                 <img
                   src={course.image}
                   alt={course.title}
+                  loading="lazy"
                 />
 
                 <span className="courseCategory">
@@ -101,28 +96,8 @@ function Cursos() {
     </main>
 
 
-      {/* FOOTER */ }
-
-  <footer className="coursesFooter">
-
-    <div className="coursesFooterBrand">
-
-      <span>
-        DAYANE GALDINO
-      </span>
-
-      <small>
-        BEAUTY STUDIO
-      </small>
-
-    </div>
-
-    <p>
-      © {new Date().getFullYear()} Dayane Galdino Beauty Studio.
-      Todos os direitos reservados.
-    </p>
-
-  </footer>
+      <Footer />
+      <WhatsAppButton />
 
     </div >
   );

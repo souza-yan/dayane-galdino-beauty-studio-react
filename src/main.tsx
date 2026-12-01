@@ -7,26 +7,33 @@ import Curso from './pages/curso';
 import CursosPresenciaisPage from './pages/cursos-presenciais';
 import AtendimentoPage from './pages/Atendimento';
 import { cursosOnlineAtivos } from './data/content';
+import { courses } from './data/courses';
 import './styles.css';
+
+const SITE = 'Dayane Galdino Beauty Studio';
+
+// Título da aba e do Google para cada página.
+const titles: Record<string, string> = {
+  '/': `${SITE} | Maquiagem e penteado para noivas`,
+  '/atendimento': `Beleza da Noiva | ${SITE}`,
+  '/cursos': `Cursos online | ${SITE}`,
+  '/cursos-presenciais': `Cursos presenciais | ${SITE}`,
+};
 
 function AppRoutes() {
   const location = useLocation();
-  const [direction, setDirection] = React.useState<'forward' | 'backward'>('forward');
 
   React.useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
-  }, [location.pathname]);
-
-  React.useEffect(() => {
-    const previousPath = sessionStorage.getItem('lastPath');
-    if (previousPath) {
-      setDirection(previousPath === '/' && location.pathname === '/cursos' ? 'forward' : 'backward');
-    }
-    sessionStorage.setItem('lastPath', location.pathname);
-  }, [location.pathname]);
+    // Link para uma seção (#produtos): o navegador cuida da rolagem.
+    if (!location.hash) window.scrollTo({ top: 0, left: 0, behavior: 'auto' });
+    const course = courses.find((item) => location.pathname === `/cursos/${item.slug}`);
+    document.title = course ? `${course.title} | ${SITE}` : titles[location.pathname] ?? SITE;
+  }, [location.pathname, location.hash]);
 
   return (
-    <div className={`pageTransition ${direction === 'forward' ? 'pageTransitionForward' : 'pageTransitionBackward'}`}>
+    // A chave faz a página nova aparecer com um fade curto.
+    // Só opacidade: um transform aqui quebraria o menu fixo (position: fixed).
+    <div className="pageTransition" key={location.pathname}>
       <Routes>
         <Route path="/" element={<App />} />
         <Route path="/atendimento" element={<AtendimentoPage />} />
@@ -34,6 +41,7 @@ function AppRoutes() {
         <Route path="/cursos" element={cursosOnlineAtivos ? <CursosPage /> : <Navigate to="/" replace />} />
         <Route path="/cursos-presenciais" element={<CursosPresenciaisPage />} />
         <Route path="/cursos/:slug" element={cursosOnlineAtivos ? <Curso /> : <Navigate to="/" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </div>
   );

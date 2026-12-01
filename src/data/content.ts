@@ -30,8 +30,8 @@ const allNavItems = [
   { label: 'Início', href: '#inicio' },
   { label: 'Sobre mim', href: '#sobre' },
   { label: 'Atendimento', href: '#atendimento' },
-  { label: 'Cursos', href: '/cursos' },
-  { label: 'Consultoria', href: '#consultoria' },
+  { label: 'Cursos online', href: '/cursos' },
+  { label: 'Cursos presenciais', href: '/cursos-presenciais' },
   { label: 'Produtos', href: '#produtos' },
 ];
 

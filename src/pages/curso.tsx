@@ -6,6 +6,8 @@ import {
 } from "lucide-react";
 
 import Header from '../components/Header';
+import Footer from '../components/Footer';
+import WhatsAppButton from '../components/WhatsAppButton';
 import { courses } from "../data/courses";
 
 function Curso() {
@@ -63,7 +65,7 @@ function Curso() {
         <div className="courseHeroOverlay" />
 
         <div className="courseHeroText">
-          <span className="eyebrow dark">{course.category}</span>
+          <p className="kicker">{course.category}</p>
           <h1>{course.title}</h1>
           <p>{course.heroDescription}</p>
           <div className="courseHeroActions">
@@ -77,7 +79,7 @@ function Curso() {
 
       <section className="courseSection">
         <div className="sectionTitle">
-          <span className="eyebrow dark">PARA QUEM É ESTE CURSO</span>
+          <p className="kicker">Para quem é este curso</p>
           <h2>{course.audienceTitle}</h2>
         </div>
 
@@ -95,7 +97,7 @@ function Curso() {
         <div className="galleryList">
           {course.galleryImages.map((src, index) => (
             <div key={index} className="galleryItem revealItem">
-              <img src={src} alt={`${course.title} ${index + 1}`} />
+              <img src={src} alt={`${course.title} ${index + 1}`} loading="lazy" />
             </div>
           ))}
         </div>
@@ -103,7 +105,7 @@ function Curso() {
 
       <section className="courseSection alt materialsSection">
         <div className="sectionTitle">
-          <span className="eyebrow dark">MATERIAIS EXCLUSIVOS</span>
+          <p className="kicker">Materiais exclusivos</p>
           <h2>Recursos preparados para apoiar sua prática.</h2>
         </div>
 
@@ -136,7 +138,7 @@ function Curso() {
 
       <section className="courseSection courseDifference">
         <div className="sectionTitle">
-          <span className="eyebrow dark">POR QUE ESTE CURSO É DIFERENTE?</span>
+          <p className="kicker">Por que este curso é diferente?</p>
           <h2>Diferenciais pensados para quem busca resultados reais.</h2>
         </div>
 
@@ -158,7 +160,7 @@ function Curso() {
 
           <div className="offerCard finalOfferCard revealItem">
             <span className="offerBadge">MELHOR OFERTA</span>
-            <span className="eyebrow dark">OFERTA PREMIUM</span>
+            <p className="kicker">Oferta premium</p>
             <h3>{course.title}</h3>
             <p>{course.shortDescription}</p>
 
@@ -200,6 +202,9 @@ function Curso() {
           </div>
         </div>
       </section>
+
+      <Footer />
+      <WhatsAppButton />
     </div>
   );
 }

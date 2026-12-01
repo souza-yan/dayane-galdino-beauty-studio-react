@@ -1,13 +1,15 @@
-import { ArrowRight, Check, ChevronRight, Crown, Sparkles } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
 import Header from '../components/Header';
+import Footer from '../components/Footer';
+import WhatsAppButton from '../components/WhatsAppButton';
 import studio from '../assets/images/studio.webp';
 import { whatsappLink } from '../data/content';
 
 const courseBlocks = [
   {
     id: 'maquiagem',
-    title: 'CURSO DE MAQUIAGEM PROFISSIONAL',
+    title: 'Curso de Maquiagem Profissional',
     subtitle:
       'Aprenda a criar maquiagens que impressionam pela beleza, acabamento e durabilidade.',
     paragraph:
@@ -25,11 +27,10 @@ const courseBlocks = [
     buttonLabel: 'Quero o Curso de Maquiagem',
     buttonMessage:
       'Vim pelo site Dayane Galdino Beauty e quero informações sobre o Curso de Maquiagem Profissional',
-    icon: Sparkles,
   },
   {
     id: 'penteado',
-    title: 'CURSO DE PENTEADO PROFISSIONAL',
+    title: 'Curso de Penteado Profissional',
     subtitle: 'Transforme penteados em verdadeiras obras de arte.',
     paragraph:
       'Aprenda técnicas que unem estrutura, leveza, durabilidade e elegância para atender desde eventos sociais até noivas.',
@@ -46,11 +47,10 @@ const courseBlocks = [
     buttonLabel: 'Quero o Curso de Penteado',
     buttonMessage:
       'Vim pelo site Dayane Galdino Beauty e quero informações sobre o Curso de Penteado Profissional',
-    icon: Crown,
   },
   {
     id: 'noivas',
-    title: 'FORMAÇÃO ESPECIALISTA EM NOIVAS',
+    title: 'Formação Especialista em Noivas',
     subtitle:
       'A formação que ensina o que realmente faz uma profissional ser escolhida pelas noivas.',
     paragraph:
@@ -73,88 +73,75 @@ const courseBlocks = [
     buttonLabel: 'Quero a Formação Especialista em Noivas',
     buttonMessage:
       'Vim pelo site Dayane Galdino Beauty e quero informações sobre a Formação Especialista em Noivas',
-    icon: Check,
   },
 ];
 
 function CursosPresenciais() {
   return (
-    <div className="coursePage">
-      <Header backTo="/" backLabel="Home" backAriaLabel="Voltar para a página inicial" />
-
-      <section className="courseHero">
-        <div
-          className="courseHeroImage"
-          style={{ backgroundImage: `url(${studio})` }}
-        />
-
-        <div className="courseHeroOverlay" />
-
-        <div className="courseHeroText">
-          <h1>Formações que elevam a sua técnica e o seu valor profissional.</h1>
-          <p>
-            Descubra os cursos pensados para quem quer crescer na beleza, aprimorar a execução e
-            se destacar em um mercado cada vez mais exigente.
-          </p>
-          <div className="courseHeroActions">
-            <a href="#maquiagem" className="button primary">
-              Ver cursos
-              <ChevronRight size={18} />
-            </a>
-          </div>
-        </div>
-      </section>
+    <div className="presenciaisPage">
+      <Header backTo="/" backAriaLabel="Voltar para a página inicial" />
 
       <main>
-        {courseBlocks.map((block) => {
-          const Icon = block.icon;
+        <section className="pageHero">
+          <div className="pageHeroText">
+            <p className="kicker">Cursos presenciais</p>
+            <h1>Formações que elevam a sua técnica e o seu valor profissional.</h1>
+            <p>
+              Descubra os cursos pensados para quem quer crescer na beleza, aprimorar a execução e
+              se destacar em um mercado cada vez mais exigente.
+            </p>
 
-          return (
-            <section key={block.id} id={block.id} className="coursePresencialSection">
-              <div className="coursePresencialInner">
-                <div className="coursePresencialHeader">
-                  <span className="eyebrow dark">FORMAÇÃO</span>
-                  <h2>{block.title}</h2>
-                </div>
+            <ul className="courseIndex">
+              {courseBlocks.map((block) => (
+                <li key={block.id}>
+                  <a href={`#${block.id}`}>{block.title}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-                <div className="coursePresencialLead">
-                  <p className="coursePresencialSubtitle">{block.subtitle}</p>
-                  <p>{block.paragraph}</p>
-                </div>
+          <figure className="pageHeroPhoto">
+            <img src={studio} alt="Estúdio Dayane Galdino Beauty, com bancadas de maquiagem" width={720} height={1280} fetchPriority="high" />
+          </figure>
+        </section>
 
-                <ul className="coursePresencialList">
+        {courseBlocks.map((block) => (
+          <section key={block.id} id={block.id} className="presencial">
+            <div className="wrap presencialInner">
+              <div className="presencialHead">
+                <h2>{block.title}</h2>
+                <p className="presencialLead">{block.subtitle}</p>
+                <p>{block.paragraph}</p>
+              </div>
+
+              <div className="presencialBody">
+                <ul className="dashList">
                   {block.bullets.map((item) => (
-                    <li key={item} className="coursePresencialItem">
-                      <span className="coursePresencialIcon">
-                        <Icon size={18} />
-                      </span>
-                      <span>{item}</span>
-                    </li>
+                    <li key={item}>{item}</li>
                   ))}
                 </ul>
 
-                <div className="coursePresencialFooter">
-                  {block.finalParagraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
+                {block.finalParagraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
 
-                <div className="coursePresencialAction">
-                  <a
-                    className="button primary"
-                    href={whatsappLink(block.buttonMessage)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {block.buttonLabel}
-                    <ArrowRight size={18} />
-                  </a>
-                </div>
+                <a
+                  className="button primary"
+                  href={whatsappLink(block.buttonMessage)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {block.buttonLabel}
+                  <ArrowUpRight size={18} aria-hidden="true" />
+                </a>
               </div>
-            </section>
-          );
-        })}
+            </div>
+          </section>
+        ))}
       </main>
+
+      <Footer />
+      <WhatsAppButton />
     </div>
   );
 }
