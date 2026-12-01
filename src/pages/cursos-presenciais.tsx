@@ -2,8 +2,7 @@ import { ArrowRight, Check, ChevronRight, Crown, Sparkles } from 'lucide-react';
 
 import Header from '../components/Header';
 import studio from '../assets/images/studio.webp';
-
-const WHATSAPP_NUMBER = 'SEU_NUMERO_AQUI';
+import { whatsappLink } from '../data/content';
 
 const courseBlocks = [
   {
@@ -78,9 +77,6 @@ const courseBlocks = [
   },
 ];
 
-const buildWhatsAppLink = (message: string) =>
-  `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-
 function CursosPresenciais() {
   return (
     <div className="coursePage">
@@ -146,7 +142,7 @@ function CursosPresenciais() {
                 <div className="coursePresencialAction">
                   <a
                     className="button primary"
-                    href={buildWhatsAppLink(block.buttonMessage)}
+                    href={whatsappLink(block.buttonMessage)}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

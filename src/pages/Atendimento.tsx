@@ -24,8 +24,7 @@ import equipe1 from '../assets/images/equipe1.webp';
 import equipe2 from '../assets/images/equipe2.webp';
 import equipe3 from '../assets/images/equipe3.webp';
 import { testimonialsData } from '../data/testimonials';
-
-const casamentosUrl = 'https://wa.me/';
+import { links, whatsappLink, whatsappMessages } from '../data/content';
 
 const aboutGallery = [
   { src: aboutImage, alt: 'Dayane Galdino em retrato' },
@@ -127,7 +126,7 @@ function Atendimento() {
 
   return (
     <div className="atendimentoPage">
-      <Header backTo="/" backLabel="Home" backAriaLabel="Voltar para a página inicial" ctaLabel="Agendar" ctaHref={casamentosUrl} showCta />
+      <Header backTo="/" backLabel="Home" backAriaLabel="Voltar para a página inicial" ctaLabel="Agendar" ctaHref={whatsappLink(whatsappMessages.agendar)} showCta />
 
       <main>
         <section className="atendimentoHero atendimentoSection">
@@ -435,7 +434,7 @@ function Atendimento() {
 
           <div className="awardBadge">
             <a
-              href={casamentosUrl}
+              href={links.casamentos}
               target="_blank"
               rel="noopener noreferrer"
               title="Dayane Galdino Beauty, ganhador Casamentos Awards 2024 de Casamentos.com.br"
@@ -447,7 +446,7 @@ function Atendimento() {
               />
             </a>
             <a
-              href={casamentosUrl}
+              href={links.casamentos}
               target="_blank"
               rel="noopener noreferrer"
               title="Dayane Galdino Beauty, ganhador Casamentos Awards 2025 de Casamentos.com.br"
@@ -459,7 +458,7 @@ function Atendimento() {
               />
             </a>
             <a
-              href={casamentosUrl}
+              href={links.casamentos}
               target="_blank"
               rel="noopener noreferrer"
               title="Dayane Galdino Beauty, ganhador Casamentos Awards 2026 de Casamentos.com.br"
@@ -489,7 +488,7 @@ function Atendimento() {
                 <em>grande dia?</em>
               </h2>
             </div>
-            <a className="button light" href={casamentosUrl} target="_blank" rel="noopener noreferrer">
+            <a className="button light" href={whatsappLink(whatsappMessages.pacotesNoiva)} target="_blank" rel="noopener noreferrer">
               Conheça os Pacotes de Noiva
               <ArrowRight size={18} />
             </a>

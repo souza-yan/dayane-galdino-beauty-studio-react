@@ -2,6 +2,7 @@ import { ArrowLeft, CalendarDays } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import logoImage from '../assets/images/logo.webp';
+import { links } from '../data/content';
 
 interface HeaderProps {
   backTo: string;
@@ -17,7 +18,7 @@ function Header({
   backLabel = 'Home',
   backAriaLabel,
   ctaLabel = 'Agendar',
-  ctaHref = 'https://m.casamentos.com.br/beleza-noivas/dayane-galdino-beauty--e224406',
+  ctaHref = links.casamentos,
   showCta = false,
 }: HeaderProps) {
   return (

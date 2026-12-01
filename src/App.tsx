@@ -10,7 +10,7 @@ import {
   X,
 } from 'lucide-react';
 
-import { cursosOnlineAtivos, links, navItems } from './data/content';
+import { cursosOnlineAtivos, links, navItems, whatsappLink, whatsappMessages } from './data/content';
 import heroImage from './assets/images/dayanepose.webp';
 import notebookImage from './assets/images/dayanecomputador.webp';
 import portraitImage from './assets/images/dayane.webp';
@@ -169,7 +169,7 @@ function App() {
             />
 
             <a
-              href={links.whatsapp}
+              href={whatsappLink(whatsappMessages.pacotesNoiva)}
               target="_blank"
               rel="noreferrer"
             >
@@ -279,7 +279,7 @@ function App() {
                 </Link>
 
                 <a
-                href={links.whatsapp}
+                href={whatsappLink(whatsappMessages.madrinhas)}
                 target="_blank"
                 rel="noreferrer"
               >
@@ -288,7 +288,7 @@ function App() {
               </a>
 
                 <a
-                href={links.whatsapp}
+                href={whatsappLink(whatsappMessages.social)}
                 target="_blank"
                 rel="noreferrer"
               >
